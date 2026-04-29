@@ -111,6 +111,8 @@ alias ls='eza --group-directories-first --icons --classify'
 
 # List tree one level deep
 alias tre='ls --tree -L=1'
+alias tree='ls --tree -L=2'
+alias treee='ls --tree -L=3'
 
 # List directories only
 alias ld='tre -D'
