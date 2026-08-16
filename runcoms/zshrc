@@ -45,6 +45,8 @@ PATH=$HOME/.yarn/bin:$PATH
 # BUN
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+# .NET
+export PATH="$PATH:$HOME/.dotnet/tools"
 
 # Completion caching function - regenerates if older than 24h or missing
 _cache_completion() {
@@ -71,6 +73,9 @@ export JAVA_HOME="/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 # Can't escape Java
 # export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 # export CPPFLAGS="-I/opt/homebrew/opt/openjdk/include"
+
+# DOTNET
+export DOTNET_ROOT="$HOMEBREW_PREFIX/opt/dotnet/libexec"
 
 # Config
 export XDG_CONFIG_HOME=$HOME/.config
