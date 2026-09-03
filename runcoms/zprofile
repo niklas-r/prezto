@@ -7,9 +7,15 @@
 
 
 # Load Homebrew's shell environment if available.
-if [ -x /usr/local/bin/brew ]; then
-  eval "$(/usr/local/bin/brew shellenv;)";
-fi
+# Prefer the native Apple Silicon prefix (/opt/homebrew) over the Intel one
+# (/usr/local); the first match wins, so this is correct on either machine.
+for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  if [ -x "$_brew" ]; then
+    eval "$("$_brew" shellenv)"
+    break
+  fi
+done
+unset _brew
 
 #
 # Browser
