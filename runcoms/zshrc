@@ -226,7 +226,7 @@ fi
 
 
 if command -v opencode >/dev/null 2>&1; then
-    _cache_completion "opencode" "opencode completion"
+    _cache_completion "opencode" "opencode --completions zsh"
 fi
 
 if command -v fnm >/dev/null 2>&1; then
