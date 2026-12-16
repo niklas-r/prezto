@@ -230,7 +230,7 @@ if command -v opencode >/dev/null 2>&1; then
 fi
 
 if command -v fnm >/dev/null 2>&1; then
-    _cache_completion "fnm" "fnm env --use-on-cd"
+    eval "$(fnm env --use-on-cd)"
 fi
 
 # Initiate zoxide (`z` command)
