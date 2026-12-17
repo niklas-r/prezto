@@ -40,8 +40,6 @@ source ${zsh_plugins}.zsh
 # PATH party
 export DOTFILES_DIR=$HOME/dotfiles
 export PATH=$HOME/.bin:$HOME/.local/bin:$PATH
-# Add globally installed yarn packges to PATH
-PATH=$HOME/.yarn/bin:$PATH
 # BUN
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
@@ -73,9 +71,6 @@ export JAVA_HOME="/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 # Can't escape Java
 # export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 # export CPPFLAGS="-I/opt/homebrew/opt/openjdk/include"
-
-# DOTNET
-export DOTNET_ROOT="$HOMEBREW_PREFIX/opt/dotnet/libexec"
 
 # Config
 export XDG_CONFIG_HOME=$HOME/.config
@@ -112,7 +107,7 @@ alias gdfi="git -c diff.external='difft --display=inline' diff"
 alias git-squashed-delete='git checkout -q master && git for-each-ref refs/heads/ "--format=%(refname:short)" | while read branch; do mergeBase=$(git merge-base master $branch) && [[ $(git cherry master $(git commit-tree $(git rev-parse "$branch^{tree}") -p $mergeBase -m _)) == "-"* ]] && git branch -D $branch; done'
 alias git-squashed-delete-dry-run='git checkout -q master && git for-each-ref refs/heads/ "--format=%(refname:short)" | while read branch; do mergeBase=$(git merge-base master $branch) && [[ $(git cherry master $(git commit-tree $(git rev-parse "$branch^{tree}") -p $mergeBase -m _)) == "-"* ]] && echo "$branch is merged into master and can be deleted"; done'
 
-alias ls='eza --group-directories-first --icons --classify'
+alias ls='eza --group-directories-first --icons --classify=auto'
 
 # List tree one level deep
 alias tre='ls --tree -L=1'
@@ -157,7 +152,7 @@ setopt NO_NOMATCH
 # Lets testing-library print a shit tonne of DOM information when a test fails.
 # Rendering SVG's in tests takes up a lot of characters.
 # Default limit is 7000 characters
-DEBUG_PRINT_LIMIT=20000
+export DEBUG_PRINT_LIMIT=20000
 
 function dotadd() {
     local dry_run=false
@@ -239,10 +234,6 @@ if command -v zoxide >/dev/null 2>&1; then
     _cache_completion "zoxide" "zoxide init zsh"
 fi
 
-if command -v pipx >/dev/null 2>&1; then
-    _cache_completion "pipx" "register-python-argcomplete pipx"
-fi
-
 # Disable "zsh: do you with to see all NNN possibilities?"
 zstyle ':completion:*:default' list-prompt ''
 zstyle ':completion:*:default' select-prompt ''
@@ -261,6 +252,13 @@ zstyle ':completion:*:git:*' group-order 'main commands' 'alias commands' 'exter
 [[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
 
 # bun completions
-[ -s "/Users/niklaskahn/.bun/_bun" ] && source "/Users/niklaskahn/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+# sentry completions
+if [[ -f "$HOME/.local/share/zsh/site-functions/_sentry" ]]; then
+    fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
+    autoload -Uz _sentry
+    compdef _sentry sentry
+fi
 
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
